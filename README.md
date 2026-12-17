@@ -13,6 +13,18 @@ documentation are in English.
 > fictitious names, ages or beds are added: only the identifiers sent by the
 > simulator (`PAT-0001`, `MON-001`...) are displayed.
 
+## Screenshots
+
+Taken on a Samsung Galaxy S10 connected to the official simulator.
+
+| Overview with alarms | Patient detail | Long press on the chart |
+| --- | --- | --- |
+| ![](docs/screenshots/overview-alarms.png) | ![](docs/screenshots/patient-detail.png) | ![](docs/screenshots/chart-long-press.png) |
+
+| Probe disconnected | Command confirmed |
+| --- | --- |
+| ![](docs/screenshots/technical-alarm.png) | ![](docs/screenshots/command-confirmed.png) |
+
 ## Features
 
 Mandatory scope (all implemented):
