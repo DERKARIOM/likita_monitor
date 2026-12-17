@@ -67,7 +67,10 @@ void main() {
       await tester.tap(find.text('Couper le son 2 min'));
       await settle(tester);
       expect(player.current, AlarmSound.none);
-      expect(find.textContaining('Son coupé · reprise dans 2:00'), findsOneWidget);
+      expect(
+        find.textContaining('Son coupé · reprise dans 2:00'),
+        findsOneWidget,
+      );
       expect(find.text('Alarme'), findsOneWidget);
 
       // The end of the alarm removes it.

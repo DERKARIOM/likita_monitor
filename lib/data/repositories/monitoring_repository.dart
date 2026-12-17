@@ -37,10 +37,7 @@ enum PublishResult { published, notConnected }
 /// Turns raw MQTT strings into typed messages, rejects malformed payloads
 /// without crashing, and publishes commands on the right topic.
 class MonitoringRepository {
-  MonitoringRepository({
-    required this._mqtt,
-    required this._statusApi,
-  }) {
+  MonitoringRepository({required this._mqtt, required this._statusApi}) {
     _rawSub = _mqtt.messages.listen(handleRawMessage);
   }
 

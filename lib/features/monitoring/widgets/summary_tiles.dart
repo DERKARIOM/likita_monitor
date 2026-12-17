@@ -44,7 +44,9 @@ class SummaryTiles extends StatelessWidget {
               _Tile(
                 label: 'Moniteurs actifs',
                 value: '$live / $total',
-                hint: total - live > 0 ? '${total - live} inactif(s)' : 'tous actifs',
+                hint: total - live > 0
+                    ? '${total - live} inactif(s)'
+                    : 'tous actifs',
               ),
               _Tile(
                 label: 'Alarmes critiques',
@@ -63,7 +65,9 @@ class SummaryTiles extends StatelessWidget {
                 value: lastReceived == null
                     ? '—'
                     : Fmt.ago(now.difference(lastReceived)),
-                hint: missed == 0 ? 'aucune perte détectée' : '$missed messages perdus',
+                hint: missed == 0
+                    ? 'aucune perte détectée'
+                    : '$missed messages perdus',
                 color: missed > 0 ? AppColors.technical : null,
               ),
             ],
@@ -75,7 +79,12 @@ class SummaryTiles extends StatelessWidget {
 }
 
 class _Tile extends StatelessWidget {
-  const _Tile({required this.label, required this.value, required this.hint, this.color});
+  const _Tile({
+    required this.label,
+    required this.value,
+    required this.hint,
+    this.color,
+  });
 
   final String label;
   final String value;
@@ -96,7 +105,13 @@ class _Tile extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(label, style: const TextStyle(fontSize: 12, color: AppColors.textSecondary)),
+          Text(
+            label,
+            style: const TextStyle(
+              fontSize: 12,
+              color: AppColors.textSecondary,
+            ),
+          ),
           Text(
             value,
             style: TextStyle(
@@ -109,7 +124,10 @@ class _Tile extends StatelessWidget {
             hint,
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
-            style: const TextStyle(fontSize: 11, color: AppColors.textSecondary),
+            style: const TextStyle(
+              fontSize: 11,
+              color: AppColors.textSecondary,
+            ),
           ),
         ],
       ),

@@ -123,7 +123,10 @@ class AlarmsCubit extends Cubit<AlarmsState> {
     );
     emit(
       AlarmsState(
-        active: {...state.active, alertId: alarm.copyWith(acknowledgement: ack)},
+        active: {
+          ...state.active,
+          alertId: alarm.copyWith(acknowledgement: ack),
+        },
         ended: state.ended,
       ),
     );

@@ -46,7 +46,10 @@ class VitalsHistory {
 
   DateTime? get lastTimestamp => _length == 0
       ? null
-      : DateTime.fromMillisecondsSinceEpoch(_time[_index(_length - 1)], isUtc: true);
+      : DateTime.fromMillisecondsSinceEpoch(
+          _time[_index(_length - 1)],
+          isUtc: true,
+        );
 
   int _index(int i) => (_start + i) % capacity;
 

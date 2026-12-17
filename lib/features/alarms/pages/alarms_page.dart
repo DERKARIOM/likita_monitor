@@ -44,7 +44,10 @@ class _AlarmsPageState extends State<AlarmsPage> {
           Expanded(
             child: BlocBuilder<AlarmsCubit, AlarmsState>(
               builder: (context, state) {
-                final all = [...sortByImportance(state.active.values), ...state.ended];
+                final all = [
+                  ...sortByImportance(state.active.values),
+                  ...state.ended,
+                ];
                 bool keep(Alarm a) => switch (_filter) {
                   _AlarmFilter.all => true,
                   _AlarmFilter.active => a.isActive,
@@ -60,7 +63,9 @@ class _AlarmsPageState extends State<AlarmsPage> {
                       children: [
                         for (final f in _AlarmFilter.values)
                           ChoiceChip(
-                            label: Text('${_label(f)} · ${all.where((a) => _match(f, a)).length}'),
+                            label: Text(
+                              '${_label(f)} · ${all.where((a) => _match(f, a)).length}',
+                            ),
                             selected: f == _filter,
                             onSelected: (_) => setState(() => _filter = f),
                           ),
@@ -69,7 +74,10 @@ class _AlarmsPageState extends State<AlarmsPage> {
                     const SizedBox(height: 4),
                     const Text(
                       'Historique de la session en cours (non conservé après fermeture).',
-                      style: TextStyle(fontSize: 12, color: AppColors.textSecondary),
+                      style: TextStyle(
+                        fontSize: 12,
+                        color: AppColors.textSecondary,
+                      ),
                     ),
                     const SizedBox(height: 12),
                     if (visible.isEmpty)
@@ -127,13 +135,18 @@ class _AlarmTile extends StatelessWidget {
                       ? 'Active · ${a.isCritical ? 'critique' : 'technique'}'
                       : 'Terminée',
                   color: a.isActive ? AlarmTexts.color(a) : AppColors.neutral,
-                  background: a.isActive ? AlarmTexts.surface(a) : AppColors.neutralSurface,
+                  background: a.isActive
+                      ? AlarmTexts.surface(a)
+                      : AppColors.neutralSurface,
                   icon: a.isActive ? AlarmTexts.icon(a) : Icons.check,
                 ),
                 const Spacer(),
                 Text(
                   Fmt.clockTime(a.raisedAt),
-                  style: const TextStyle(fontSize: 12, color: AppColors.textSecondary),
+                  style: const TextStyle(
+                    fontSize: 12,
+                    color: AppColors.textSecondary,
+                  ),
                 ),
               ],
             ),
@@ -149,13 +162,17 @@ class _AlarmTile extends StatelessWidget {
                 return Text(
                   [
                     'Durée ${Fmt.elapsed(end.difference(a.raisedAt))}',
-                    if (a.origin == AlarmOrigin.recovered) 'active avant la connexion',
+                    if (a.origin == AlarmOrigin.recovered)
+                      'active avant la connexion',
                     if (a.acknowledgement != null)
                       'Acquittée à ${Fmt.clockTime(a.acknowledgement!.at)} : ${a.acknowledgement!.reason}'
                     else if (!a.isActive)
                       'Non acquittée',
                   ].join(' · '),
-                  style: const TextStyle(fontSize: 12, color: AppColors.textSecondary),
+                  style: const TextStyle(
+                    fontSize: 12,
+                    color: AppColors.textSecondary,
+                  ),
                 );
               },
             ),
@@ -164,7 +181,9 @@ class _AlarmTile extends StatelessWidget {
                 alignment: Alignment.centerRight,
                 child: FilledButton(
                   style: FilledButton.styleFrom(
-                    backgroundColor: a.isCritical ? AppColors.critical : AppColors.technical,
+                    backgroundColor: a.isCritical
+                        ? AppColors.critical
+                        : AppColors.technical,
                   ),
                   onPressed: () => showAcknowledgeDialog(context, a),
                   child: const Text('Acquitter'),

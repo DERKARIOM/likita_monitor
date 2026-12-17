@@ -12,7 +12,12 @@ import '../cubit/commands_cubit.dart';
 
 /// Section card used on the detail screen.
 class SectionCard extends StatelessWidget {
-  const SectionCard({super.key, required this.title, required this.child, this.trailing});
+  const SectionCard({
+    super.key,
+    required this.title,
+    required this.child,
+    this.trailing,
+  });
 
   final String title;
   final Widget child;
@@ -31,7 +36,10 @@ class SectionCard extends StatelessWidget {
                 Expanded(
                   child: Text(
                     title,
-                    style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
+                    style: const TextStyle(
+                      fontSize: 16,
+                      fontWeight: FontWeight.w700,
+                    ),
                   ),
                 ),
                 ?trailing,
@@ -48,7 +56,15 @@ class SectionCard extends StatelessWidget {
 
 /// Editable threshold definition of the three simulator thresholds.
 class _RuleSpec {
-  const _RuleSpec(this.parameter, this.operator, this.label, this.min, this.max, this.step, this.fallback);
+  const _RuleSpec(
+    this.parameter,
+    this.operator,
+    this.label,
+    this.min,
+    this.max,
+    this.step,
+    this.fallback,
+  );
   final VitalParameter parameter;
   final ThresholdOperator operator;
   final String label;
@@ -62,9 +78,33 @@ class _RuleSpec {
 }
 
 const _rules = [
-  _RuleSpec(VitalParameter.spo2, ThresholdOperator.lt, 'SpO2 · alarme si <', 50, 100, 1, 90),
-  _RuleSpec(VitalParameter.temperature, ThresholdOperator.lt, 'Température · alarme si <', 25, 45, 0.1, 35),
-  _RuleSpec(VitalParameter.temperature, ThresholdOperator.gt, 'Température · alarme si >', 25, 45, 0.1, 38.5),
+  _RuleSpec(
+    VitalParameter.spo2,
+    ThresholdOperator.lt,
+    'SpO2 · alarme si <',
+    50,
+    100,
+    1,
+    90,
+  ),
+  _RuleSpec(
+    VitalParameter.temperature,
+    ThresholdOperator.lt,
+    'Température · alarme si <',
+    25,
+    45,
+    0.1,
+    35,
+  ),
+  _RuleSpec(
+    VitalParameter.temperature,
+    ThresholdOperator.gt,
+    'Température · alarme si >',
+    25,
+    45,
+    0.1,
+    38.5,
+  ),
 ];
 
 /// "Seuils d'alarme": edit locally, then "Appliquer" sends one
@@ -102,7 +142,11 @@ class _ThresholdsEditorState extends State<ThresholdsEditor> {
         v == null
             ? RemoveThresholdCommand(r.parameter, r.operator)
             : SetThresholdCommand(
-                ThresholdRule(parameter: r.parameter, operator: r.operator, value: v),
+                ThresholdRule(
+                  parameter: r.parameter,
+                  operator: r.operator,
+                  value: v,
+                ),
               ),
       );
     }
@@ -172,7 +216,9 @@ class _ThresholdsEditorState extends State<ThresholdsEditor> {
                       : 'actuel : ${formatThresholdValue(r.parameter, _confirmed(r)!)}',
                   style: TextStyle(
                     fontSize: 11,
-                    color: changed ? AppColors.primary : AppColors.textSecondary,
+                    color: changed
+                        ? AppColors.primary
+                        : AppColors.textSecondary,
                   ),
                 ),
               ],
@@ -250,18 +296,28 @@ class MonitorControls extends StatelessWidget {
         SwitchListTile(
           contentPadding: EdgeInsets.zero,
           title: const Text('Mesure SpO2'),
-          subtitle: Text(s == null ? 'état inconnu' : (s.spo2Enabled ? 'activée' : 'désactivée')),
+          subtitle: Text(
+            s == null
+                ? 'état inconnu'
+                : (s.spo2Enabled ? 'activée' : 'désactivée'),
+          ),
           value: s?.spo2Enabled ?? true,
-          onChanged: s == null ? null : (v) => cubit.send(SetParametersCommand(spo2: v)),
+          onChanged: s == null
+              ? null
+              : (v) => cubit.send(SetParametersCommand(spo2: v)),
         ),
         SwitchListTile(
           contentPadding: EdgeInsets.zero,
           title: const Text('Mesure température'),
           subtitle: Text(
-            s == null ? 'état inconnu' : (s.temperatureEnabled ? 'activée' : 'désactivée'),
+            s == null
+                ? 'état inconnu'
+                : (s.temperatureEnabled ? 'activée' : 'désactivée'),
           ),
           value: s?.temperatureEnabled ?? true,
-          onChanged: s == null ? null : (v) => cubit.send(SetParametersCommand(temperature: v)),
+          onChanged: s == null
+              ? null
+              : (v) => cubit.send(SetParametersCommand(temperature: v)),
         ),
         const Divider(height: 20),
         Row(
@@ -323,10 +379,18 @@ class CommandJournal extends StatelessWidget {
                       width: 64,
                       child: Text(
                         Fmt.clockTime(r.sentAt),
-                        style: const TextStyle(fontSize: 12, color: AppColors.textSecondary),
+                        style: const TextStyle(
+                          fontSize: 12,
+                          color: AppColors.textSecondary,
+                        ),
                       ),
                     ),
-                    Expanded(child: Text(r.command.label, style: const TextStyle(fontSize: 13))),
+                    Expanded(
+                      child: Text(
+                        r.command.label,
+                        style: const TextStyle(fontSize: 13),
+                      ),
+                    ),
                     _CommandStatusBadge(status: r.status),
                   ],
                 ),
@@ -352,7 +416,7 @@ class _CommandStatusBadge extends StatelessWidget {
         icon: Icons.schedule_send,
       ),
       CommandStatus.confirmed => const StatusBadge(
-        label: 'Confirmée par le moniteur',
+        label: 'Confirmée par le simulateur',
         color: AppColors.stable,
         background: AppColors.stableSurface,
         icon: Icons.check_circle_outline,

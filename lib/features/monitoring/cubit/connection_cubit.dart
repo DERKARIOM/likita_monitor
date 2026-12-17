@@ -7,7 +7,8 @@ import '../../../domain/entities/connection_status.dart';
 
 /// Exposes the broker connection state to the UI.
 class ConnectionCubit extends Cubit<ConnectionStatus> {
-  ConnectionCubit(this._repository) : super(_repository.currentConnectionStatus) {
+  ConnectionCubit(this._repository)
+    : super(_repository.currentConnectionStatus) {
     _sub = _repository.connectionStatus.listen(emit);
   }
 

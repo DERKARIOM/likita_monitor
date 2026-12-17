@@ -29,14 +29,14 @@ class AlarmSoundBar extends StatelessWidget {
                 AlarmSound.critical => (
                   AppColors.critical,
                   Colors.white,
-                  Icons.volume_up,
-                  'Son actif · alarme critique',
+                  _icon(s),
+                  '${_prefix(s)} · alarme critique',
                 ),
                 AlarmSound.technical => (
                   AppColors.technical,
                   Colors.white,
-                  Icons.volume_up,
-                  'Son actif · alerte technique',
+                  _icon(s),
+                  '${_prefix(s)} · alerte technique',
                 ),
                 AlarmSound.none => (
                   AppColors.surface,
@@ -120,3 +120,11 @@ class AlarmSoundBar extends StatelessWidget {
     );
   }
 }
+
+/// Never claim the sound is playing when its file is missing.
+String _prefix(AlarmSoundState s) =>
+    s.missing.contains(s.required) ? 'Son indisponible' : 'Son actif';
+
+IconData _icon(AlarmSoundState s) => s.missing.contains(s.required)
+    ? Icons.volume_off_outlined
+    : Icons.volume_up;

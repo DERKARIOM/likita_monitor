@@ -12,7 +12,11 @@ void main() {
       h.add(at(i * 200), 90.0 + i, 37);
     }
     expect(h.length, 3);
-    final pts = h.window(VitalParameter.spo2, end: at(800), window: const Duration(seconds: 10));
+    final pts = h.window(
+      VitalParameter.spo2,
+      end: at(800),
+      window: const Duration(seconds: 10),
+    );
     expect(pts.map((p) => p.y), [92, 93, 94]);
   });
 
@@ -21,9 +25,17 @@ void main() {
       ..add(at(0), 97, 37)
       ..add(at(200), null, 37)
       ..add(at(400), 96, 37);
-    final pts = h.window(VitalParameter.spo2, end: at(400), window: const Duration(minutes: 1));
+    final pts = h.window(
+      VitalParameter.spo2,
+      end: at(400),
+      window: const Duration(minutes: 1),
+    );
     expect(pts.map((p) => p.y), [97, null, 96]);
-    final stats = h.statistics(VitalParameter.spo2, end: at(400), window: const Duration(minutes: 1));
+    final stats = h.statistics(
+      VitalParameter.spo2,
+      end: at(400),
+      window: const Duration(minutes: 1),
+    );
     expect(stats.stats.min, 96);
     expect(stats.stats.samples, 2);
   });

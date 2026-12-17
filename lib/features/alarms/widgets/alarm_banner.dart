@@ -28,7 +28,10 @@ class AlarmBanner extends StatelessWidget {
       label: '${AlarmTexts.kind(a)} : ${AlarmTexts.title(a)}',
       child: Container(
         color: bg,
-        padding: EdgeInsets.symmetric(horizontal: 12, vertical: compact ? 6 : 10),
+        padding: EdgeInsets.symmetric(
+          horizontal: 12,
+          vertical: compact ? 6 : 10,
+        ),
         child: Row(
           children: [
             Icon(AlarmTexts.icon(a), color: fg, size: compact ? 18 : 22),

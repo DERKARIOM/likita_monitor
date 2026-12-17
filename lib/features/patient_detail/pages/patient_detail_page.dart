@@ -149,7 +149,10 @@ class _LiveValues extends StatelessWidget {
                           : 'Dernière donnée ${Fmt.ago(clock.now().difference(r))}'
                                 ' · séq. ${view?.sequence ?? '—'}'
                                 '${(view?.missedMessages ?? 0) > 0 ? ' · ${view!.missedMessages} perdus' : ''}',
-                      style: const TextStyle(fontSize: 12, color: AppColors.textSecondary),
+                      style: const TextStyle(
+                        fontSize: 12,
+                        color: AppColors.textSecondary,
+                      ),
                     );
                   },
                 ),
@@ -165,7 +168,9 @@ class _LiveValues extends StatelessWidget {
                   child: VitalValue(
                     large: true,
                     parameter: p,
-                    value: p == VitalParameter.spo2 ? view?.spo2 : view?.temperature,
+                    value: p == VitalParameter.spo2
+                        ? view?.spo2
+                        : view?.temperature,
                     inAlarm: parameterInAlarm(p, alarms),
                     missingReason: missingReason(p, view, alarms),
                   ),
@@ -195,7 +200,10 @@ class _Charts extends StatelessWidget {
           children: [
             Row(
               children: [
-                const Text('Période', style: TextStyle(fontWeight: FontWeight.w600)),
+                const Text(
+                  'Période',
+                  style: TextStyle(fontWeight: FontWeight.w600),
+                ),
                 const SizedBox(width: 12),
                 Expanded(
                   child: SegmentedButton<ChartPeriod>(
@@ -223,7 +231,11 @@ class _Charts extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    _Stats(parameter: p, data: chart.of(p), period: chart.period),
+                    _Stats(
+                      parameter: p,
+                      data: chart.of(p),
+                      period: chart.period,
+                    ),
                     const SizedBox(height: 8),
                     VitalChart(
                       parameter: p,
@@ -245,7 +257,11 @@ class _Charts extends StatelessWidget {
 }
 
 class _Stats extends StatelessWidget {
-  const _Stats({required this.parameter, required this.data, required this.period});
+  const _Stats({
+    required this.parameter,
+    required this.data,
+    required this.period,
+  });
   final VitalParameter parameter;
   final SeriesData data;
   final ChartPeriod period;
@@ -274,7 +290,10 @@ class _Stats extends StatelessWidget {
   Widget _stat(String label, String value) => Column(
     crossAxisAlignment: CrossAxisAlignment.start,
     children: [
-      Text(label, style: const TextStyle(fontSize: 11, color: AppColors.textSecondary)),
+      Text(
+        label,
+        style: const TextStyle(fontSize: 11, color: AppColors.textSecondary),
+      ),
       Text(value, style: const TextStyle(fontWeight: FontWeight.w600)),
     ],
   );
@@ -319,7 +338,10 @@ class _AlarmJournal extends StatelessWidget {
   Widget build(BuildContext context) {
     return BlocBuilder<AlarmsCubit, AlarmsState>(
       builder: (context, state) {
-        final items = [...state.activeFor(deviceId), ...state.endedFor(deviceId)];
+        final items = [
+          ...state.activeFor(deviceId),
+          ...state.endedFor(deviceId),
+        ];
         return SectionCard(
           title: 'Dernières alarmes',
           child: items.isEmpty
@@ -334,8 +356,12 @@ class _AlarmJournal extends StatelessWidget {
                         dense: true,
                         contentPadding: EdgeInsets.zero,
                         leading: Icon(
-                          a.isActive ? AlarmTexts.icon(a) : Icons.check_circle_outline,
-                          color: a.isActive ? AlarmTexts.color(a) : AppColors.stable,
+                          a.isActive
+                              ? AlarmTexts.icon(a)
+                              : Icons.check_circle_outline,
+                          color: a.isActive
+                              ? AlarmTexts.color(a)
+                              : AppColors.stable,
                         ),
                         title: Text(AlarmTexts.title(a)),
                         subtitle: Text(

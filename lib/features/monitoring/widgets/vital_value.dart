@@ -39,7 +39,9 @@ class VitalValue extends StatelessWidget {
       decoration: BoxDecoration(
         color: inAlarm ? AppColors.criticalSurface : AppColors.background,
         borderRadius: BorderRadius.circular(10),
-        border: inAlarm ? Border.all(color: AppColors.critical, width: 1.5) : null,
+        border: inAlarm
+            ? Border.all(color: AppColors.critical, width: 1.5)
+            : null,
       ),
       child: Semantics(
         label:
@@ -60,7 +62,11 @@ class VitalValue extends StatelessWidget {
                 ),
                 if (inAlarm) ...[
                   const SizedBox(width: 4),
-                  const Icon(Icons.warning_amber_rounded, size: 14, color: AppColors.critical),
+                  const Icon(
+                    Icons.warning_amber_rounded,
+                    size: 14,
+                    color: AppColors.critical,
+                  ),
                 ],
               ],
             ),
@@ -82,7 +88,10 @@ class VitalValue extends StatelessWidget {
                     ),
                   ),
                   const SizedBox(width: 4),
-                  Text(unit, style: TextStyle(fontSize: large ? 18 : 14, color: color)),
+                  Text(
+                    unit,
+                    style: TextStyle(fontSize: large ? 18 : 14, color: color),
+                  ),
                 ],
               ),
             ),

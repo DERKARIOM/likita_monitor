@@ -110,10 +110,8 @@ class MonitorsState extends Equatable {
 /// Each vitals message replaces a single [MonitorView]; widgets use
 /// `BlocSelector` on their own device id so only that card rebuilds.
 class MonitorsCubit extends Cubit<MonitorsState> {
-  MonitorsCubit({
-    required Stream<VitalsMessage> vitals,
-    required this.history,
-  }) : super(const MonitorsState()) {
+  MonitorsCubit({required Stream<VitalsMessage> vitals, required this.history})
+    : super(const MonitorsState()) {
     _sub = vitals.listen(onVitals);
   }
 

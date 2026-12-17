@@ -26,14 +26,19 @@ MonitorHealth healthOf(MonitorView? view, List<Alarm> active) {
 
 /// Badge for a monitor's health. Text is always present.
 class MonitorHealthBadge extends StatelessWidget {
-  const MonitorHealthBadge({super.key, required this.health, this.alarms = const []});
+  const MonitorHealthBadge({
+    super.key,
+    required this.health,
+    this.alarms = const [],
+  });
 
   final MonitorHealth health;
   final List<Alarm> alarms;
 
   @override
   Widget build(BuildContext context) {
-    final acknowledged = alarms.isNotEmpty && alarms.every((a) => a.isAcknowledged);
+    final acknowledged =
+        alarms.isNotEmpty && alarms.every((a) => a.isAcknowledged);
     return switch (health) {
       MonitorHealth.critical => StatusBadge(
         label: acknowledged ? 'Alarme acquittée' : 'Alarme',

@@ -47,31 +47,37 @@ void main() {
     expect(repo.invalidMessageCount, 1);
   });
 
-  test('publishes commands on the monitor topic with the exact payload', () async {
-    await repo.connect();
-    final result = repo.sendCommand(
-      'MON-001',
-      const SetThresholdCommand(
-        ThresholdRule(
-          parameter: VitalParameter.temperature,
-          operator: ThresholdOperator.lt,
-          value: 30,
+  test(
+    'publishes commands on the monitor topic with the exact payload',
+    () async {
+      await repo.connect();
+      final result = repo.sendCommand(
+        'MON-001',
+        const SetThresholdCommand(
+          ThresholdRule(
+            parameter: VitalParameter.temperature,
+            operator: ThresholdOperator.lt,
+            value: 30,
+          ),
         ),
-      ),
-    );
-    expect(result, PublishResult.published);
-    final (topic, payload) = mqtt.published.single;
-    expect(topic, 'monitors/MON-001/commands');
-    expect(jsonDecode(payload), {
-      'command': 'set-threshold',
-      'parameter': 'temperature',
-      'operator': 'lt',
-      'value': 30,
-    });
-  });
+      );
+      expect(result, PublishResult.published);
+      final (topic, payload) = mqtt.published.single;
+      expect(topic, 'monitors/MON-001/commands');
+      expect(jsonDecode(payload), {
+        'command': 'set-threshold',
+        'parameter': 'temperature',
+        'operator': 'lt',
+        'value': 30,
+      });
+    },
+  );
 
   test('reports notConnected instead of pretending to send', () {
-    expect(repo.sendCommand('MON-001', const StopCommand()), PublishResult.notConnected);
+    expect(
+      repo.sendCommand('MON-001', const StopCommand()),
+      PublishResult.notConnected,
+    );
     expect(mqtt.published, isEmpty);
   });
 

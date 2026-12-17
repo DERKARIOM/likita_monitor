@@ -93,13 +93,16 @@ void main() {
       final before = DateTime.now();
       alerts.add(alert(alertRaisedJson));
       final cleared = MonitorSnapshot.fromJson(
-        (jsonDecode(snapshotJson) as Map<String, Object?>)..['activeAlarms'] = [],
+        (jsonDecode(snapshotJson) as Map<String, Object?>)
+          ..['activeAlarms'] = [],
       );
       // The raise happened after the fetch started: keep it (fresher).
       cubit.reconcile([cleared], before);
       expect(cubit.state.active, hasLength(1));
       // A fetch started later shows it is gone: end it.
-      cubit.reconcile([cleared], DateTime.now().add(const Duration(seconds: 1)));
+      cubit.reconcile([
+        cleared,
+      ], DateTime.now().add(const Duration(seconds: 1)));
       expect(cubit.state.active, isEmpty);
       expect(cubit.state.ended, hasLength(1));
     });

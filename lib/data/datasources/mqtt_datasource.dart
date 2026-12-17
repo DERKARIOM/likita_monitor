@@ -96,7 +96,9 @@ class MqttClientDataSource implements MqttDataSource {
     _connecting = true;
     _retryTimer?.cancel();
     _setStatus(
-      _everConnected ? ConnectionStatus.reconnecting : ConnectionStatus.connecting,
+      _everConnected
+          ? ConnectionStatus.reconnecting
+          : ConnectionStatus.connecting,
     );
 
     final client = _buildClient();

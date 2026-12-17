@@ -45,9 +45,11 @@ class AlarmSoundState extends Equatable {
 /// - when the mute expires the sound resumes if still needed;
 /// - when every alarm is cleared (or acknowledged) the sound stops.
 class AlarmSoundCubit extends Cubit<AlarmSoundState> {
-  AlarmSoundCubit({required AlarmsCubit alarms, required AlarmSoundPlayer player})
-    : _player = player,
-      super(const AlarmSoundState()) {
+  AlarmSoundCubit({
+    required AlarmsCubit alarms,
+    required AlarmSoundPlayer player,
+  }) : _player = player,
+       super(const AlarmSoundState()) {
     _onAlarms(alarms.state);
     _sub = alarms.stream.listen(_onAlarms);
     unawaited(

@@ -32,7 +32,13 @@ class SeriesData extends Equatable {
   final Duration breachTime;
 
   @override
-  List<Object?> get props => [points, stats.samples, stats.min, stats.max, breachTime];
+  List<Object?> get props => [
+    points,
+    stats.samples,
+    stats.min,
+    stats.max,
+    breachTime,
+  ];
 }
 
 class VitalsChartState extends Equatable {
@@ -111,7 +117,9 @@ class VitalsChartCubit extends Cubit<VitalsChartState> {
         p,
         end: end,
         window: period.duration,
-        isBreach: rules.isEmpty ? null : (v) => rules.any((r) => r.isBreachedBy(v)),
+        isBreach: rules.isEmpty
+            ? null
+            : (v) => rules.any((r) => r.isBreachedBy(v)),
       );
       return SeriesData(
         points: _history.window(p, end: end, window: period.duration),

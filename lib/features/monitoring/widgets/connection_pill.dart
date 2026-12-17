@@ -80,7 +80,9 @@ class ConnectionBanner extends StatelessWidget {
               children: [
                 Icon(
                   reconnecting ? Icons.sync_problem : Icons.error_outline,
-                  color: reconnecting ? AppColors.technical : AppColors.critical,
+                  color: reconnecting
+                      ? AppColors.technical
+                      : AppColors.critical,
                 ),
                 const SizedBox(width: 12),
                 Expanded(

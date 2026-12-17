@@ -100,7 +100,10 @@ class _VitalChartState extends State<VitalChart> {
                       label: HorizontalLineLabel(
                         show: true,
                         alignment: Alignment.topLeft,
-                        style: const TextStyle(fontSize: 10, color: AppColors.critical),
+                        style: const TextStyle(
+                          fontSize: 10,
+                          color: AppColors.critical,
+                        ),
                         labelResolver: (_) =>
                             'seuil ${t.operator.symbol} ${AlarmTexts.value(t.parameter, t.value)}',
                       ),
@@ -126,7 +129,10 @@ class _VitalChartState extends State<VitalChart> {
                     meta: meta,
                     child: Text(
                       _isSpo2 ? v.toStringAsFixed(0) : v.toStringAsFixed(0),
-                      style: const TextStyle(fontSize: 10, color: AppColors.textSecondary),
+                      style: const TextStyle(
+                        fontSize: 10,
+                        color: AppColors.textSecondary,
+                      ),
                     ),
                   ),
                 ),
@@ -140,7 +146,10 @@ class _VitalChartState extends State<VitalChart> {
                     meta: meta,
                     child: Text(
                       _timeLabel(v),
-                      style: const TextStyle(fontSize: 10, color: AppColors.textSecondary),
+                      style: const TextStyle(
+                        fontSize: 10,
+                        color: AppColors.textSecondary,
+                      ),
                     ),
                   ),
                 ),

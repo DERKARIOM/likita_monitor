@@ -25,7 +25,10 @@ class HttpSimulatorStatusApi implements SimulatorStatusApi {
         .getUrl(baseUri.resolve('/monitors'))
         .timeout(_timeout);
     final response = await request.close().timeout(_timeout);
-    final body = await response.transform(utf8.decoder).join().timeout(_timeout);
+    final body = await response
+        .transform(utf8.decoder)
+        .join()
+        .timeout(_timeout);
     if (response.statusCode != HttpStatus.ok) {
       throw HttpException('GET /monitors returned ${response.statusCode}');
     }

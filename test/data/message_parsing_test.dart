@@ -73,7 +73,10 @@ void main() {
     final s = MonitorSnapshot.fromJson(jsonDecode(snapshotJson));
     expect(s.running, isTrue);
     expect(s.thresholds, hasLength(3));
-    expect(s.threshold(VitalParameter.temperature, ThresholdOperator.gt)?.value, 38.5);
+    expect(
+      s.threshold(VitalParameter.temperature, ThresholdOperator.gt)?.value,
+      38.5,
+    );
     expect(s.activeAlarmKeys, {'spo2:lt'});
   });
 }

@@ -30,7 +30,10 @@ void main() {
     final repo = MonitoringRepository(mqtt: mqtt, statusApi: api);
     final sync = SimulatorSync(
       repository: repo,
-      monitors: MonitorsCubit(vitals: repo.vitals, history: VitalsHistoryStore()),
+      monitors: MonitorsCubit(
+        vitals: repo.vitals,
+        history: VitalsHistoryStore(),
+      ),
       alarms: AlarmsCubit(alerts: repo.alerts),
     );
     cubit = CommandsCubit(

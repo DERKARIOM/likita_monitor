@@ -22,7 +22,9 @@ class SimulatorSync {
     this.period = const Duration(seconds: 15),
   }) : _repository = repository {
     _statusSub = repository.connectionStatus.listen(_onStatus);
-    if (repository.currentConnectionStatus.isConnected) _onStatus(ConnectionStatus.connected);
+    if (repository.currentConnectionStatus.isConnected) {
+      _onStatus(ConnectionStatus.connected);
+    }
   }
 
   final MonitoringRepository _repository;
@@ -42,8 +44,8 @@ class SimulatorSync {
 
   /// Fetches and applies the current state. Returns null when unreachable.
   /// Concurrent calls share the same request.
-  Future<List<MonitorSnapshot>?> refresh() => _inFlight ??= _doRefresh()
-      .whenComplete(() => _inFlight = null);
+  Future<List<MonitorSnapshot>?> refresh() =>
+      _inFlight ??= _doRefresh().whenComplete(() => _inFlight = null);
 
   Future<List<MonitorSnapshot>?> _doRefresh() async {
     final startedAt = clock.now();

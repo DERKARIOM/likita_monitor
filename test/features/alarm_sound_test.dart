@@ -51,7 +51,10 @@ void main() {
       severity: AlertSeverity.warning,
     );
 
-    test('no alarm, no sound', () => expect(requiredSound([]), AlarmSound.none));
+    test(
+      'no alarm, no sound',
+      () => expect(requiredSound([]), AlarmSound.none),
+    );
     test('technical alone plays technical', () {
       expect(requiredSound([technical]), AlarmSound.technical);
     });

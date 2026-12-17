@@ -79,13 +79,10 @@ class _OverviewPageState extends State<OverviewPage> {
         return BlocBuilder<AlarmsCubit, AlarmsState>(
           builder: (context, alarms) =>
               BlocSelector<MonitorsCubit, MonitorsState, _ListKey>(
-                selector: (s) => _ListKey(
-                  s.ids,
-                  {
-                    for (final m in s.monitors.values)
-                      if (!m.isRunning) m.deviceId,
-                  },
-                ),
+                selector: (s) => _ListKey(s.ids, {
+                  for (final m in s.monitors.values)
+                    if (!m.isRunning) m.deviceId,
+                }),
                 builder: (context, key) => _list(context, key, alarms),
               ),
         );
@@ -102,10 +99,11 @@ class _OverviewPageState extends State<OverviewPage> {
       return 2;
     }
 
-    final ordered = [...key.ids]..sort((a, b) {
-      final r = rank(a).compareTo(rank(b));
-      return r != 0 ? r : a.compareTo(b);
-    });
+    final ordered = [...key.ids]
+      ..sort((a, b) {
+        final r = rank(a).compareTo(rank(b));
+        return r != 0 ? r : a.compareTo(b);
+      });
     final counts = {
       MonitorFilter.all: ordered.length,
       MonitorFilter.alarm: ordered.where((id) => rank(id) < 2).length,
@@ -147,7 +145,9 @@ class _OverviewPageState extends State<OverviewPage> {
           const SliverToBoxAdapter(
             child: Padding(
               padding: EdgeInsets.all(32),
-              child: Center(child: Text('Aucun moniteur dans cette catégorie.')),
+              child: Center(
+                child: Text('Aucun moniteur dans cette catégorie.'),
+              ),
             ),
           ),
         SliverPadding(
@@ -207,20 +207,21 @@ class _EmptyState extends StatelessWidget {
                   const CircularProgressIndicator()
                 else
                   Icon(
-                    status.isConnected ? Icons.monitor_heart_outlined : Icons.cloud_off,
+                    status.isConnected
+                        ? Icons.monitor_heart_outlined
+                        : Icons.cloud_off,
                     size: 48,
                     color: AppColors.neutral,
                   ),
                 const SizedBox(height: 16),
-                Text(
-                  switch (status) {
-                    ConnectionStatus.connecting => 'Connexion au serveur de surveillance…',
-                    ConnectionStatus.reconnecting => 'Reconnexion en cours…',
-                    ConnectionStatus.connected => 'Aucune donnée disponible pour le moment.',
-                    _ => AppStrings.genericError,
-                  },
-                  textAlign: TextAlign.center,
-                ),
+                Text(switch (status) {
+                  ConnectionStatus.connecting =>
+                    'Connexion au serveur de surveillance…',
+                  ConnectionStatus.reconnecting => 'Reconnexion en cours…',
+                  ConnectionStatus.connected =>
+                    'Aucune donnée disponible pour le moment.',
+                  _ => AppStrings.genericError,
+                }, textAlign: TextAlign.center),
               ],
             ),
           ),

@@ -107,5 +107,5 @@ String parameterLabel(VitalParameter p) =>
 
 String formatThresholdValue(VitalParameter p, double v) =>
     p == VitalParameter.spo2
-        ? '${v.round()} %'
-        : '${v.toStringAsFixed(1).replaceAll('.', ',')} °C';
+    ? '${v.round()} %'
+    : '${v.toStringAsFixed(1).replaceAll('.', ',')} °C';
