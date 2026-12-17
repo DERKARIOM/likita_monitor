@@ -1,0 +1,35 @@
+{
+    "name": "likita_monitor",
+    "short_name": "likita_monitor",
+    "start_url": ".",
+    "display": "standalone",
+    "background_color": "#0175C2",
+    "theme_color": "#0175C2",
+    "description": "Application mobile Flutter de télésurveillance médicale permettant de suivre en temps réel les constantes vitales des patients (SpO₂ et température) à travers le protocole MQTT. Le projet comprend la visualisation des données, la gestion des alertes visuelles et sonores, ainsi que l'envoi de commandes aux moniteurs connectés.",
+    "orientation": "portrait-primary",
+    "prefer_related_applications": false,
+    "icons": [
+        {
+            "src": "icons/Icon-192.png",
+            "sizes": "192x192",
+            "type": "image/png"
+        },
+        {
+            "src": "icons/Icon-512.png",
+            "sizes": "512x512",
+            "type": "image/png"
+        },
+        {
+            "src": "icons/Icon-maskable-192.png",
+            "sizes": "192x192",
+            "type": "image/png",
+            "purpose": "maskable"
+        },
+        {
+            "src": "icons/Icon-maskable-512.png",
+            "sizes": "512x512",
+            "type": "image/png",
+            "purpose": "maskable"
+        }
+    ]
+}
