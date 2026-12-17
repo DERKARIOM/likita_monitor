@@ -33,11 +33,13 @@ class SummaryTiles extends StatelessWidget {
             .whereType<DateTime>()
             .fold<DateTime?>(null, (a, b) => a == null || b.isAfter(a) ? b : a);
         final missed = monitors.totalMissed;
-        return SizedBox(
-          height: 96,
-          child: ListView(
-            scrollDirection: Axis.horizontal,
-            padding: const EdgeInsets.fromLTRB(16, 12, 16, 8),
+        // A Row in a horizontal scroll view (not a fixed-height ListView) so
+        // the tiles grow with the user's font size instead of overflowing.
+        return SingleChildScrollView(
+          scrollDirection: Axis.horizontal,
+          padding: const EdgeInsets.fromLTRB(16, 12, 16, 8),
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               _Tile(
                 label: 'Moniteurs actifs',
