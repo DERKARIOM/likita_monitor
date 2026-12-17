@@ -1,6 +1,9 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- MQTT (TCP 1883) and the simulator status endpoint (HTTP 8080). -->
+    <uses-permission android:name="android.permission.INTERNET"/>
     <application
-        android:label="likita_monitor"
+        android:label="Likita Monitor"
+        android:usesCleartextTraffic="true"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
         <activity
