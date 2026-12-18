@@ -15,15 +15,24 @@ documentation are in English.
 
 ## Screenshots
 
-Taken on a Samsung Galaxy S10 connected to the official simulator.
+Taken on a Samsung Galaxy S10 (Android 12) connected to the official
+simulator, with the current version of the app.
 
 | Overview with alarms | Patient detail | Long press on the chart |
 | --- | --- | --- |
 | ![](docs/screenshots/overview-alarms.png) | ![](docs/screenshots/patient-detail.png) | ![](docs/screenshots/chart-long-press.png) |
 
-| Probe disconnected | Command confirmed |
-| --- | --- |
-| ![](docs/screenshots/technical-alarm.png) | ![](docs/screenshots/command-confirmed.png) |
+| Probe disconnected | Alarms screen | Acknowledgement |
+| --- | --- | --- |
+| ![](docs/screenshots/technical-alarm.png) | ![](docs/screenshots/alarms-screen.png) | ![](docs/screenshots/acknowledge-modal.png) |
+
+| Command confirmed | Threshold typed on the keyboard | Saved alarms, offline |
+| --- | --- | --- |
+| ![](docs/screenshots/command-confirmed.png) | ![](docs/screenshots/threshold-keyboard.png) | ![](docs/screenshots/offline-alarm-history.png) |
+
+Notification when an alarm starts while the app is in the background:
+
+![](docs/screenshots/background-notification.png)
 
 ## Features
 
@@ -64,7 +73,11 @@ Mandatory scope (all implemented):
 Bonus items done:
 
 - **Alarms screen** (Figma screen 3): active and ended alarms of the session,
-  filters, acknowledgement with the mockup's modal (reason + comment).
+  then the alarms saved by earlier sessions; filters; acknowledgement with
+  the mockup's modal (reason + comment). For an alarm that was already
+  active when the app connected, the simulator gives neither its start time
+  nor its triggering value, so the app shows "avant la connexion", a minimum
+  duration ("≥") and the live current value instead of inventing them.
 - **Thresholds** editing (Figma screen 4 content) on the detail screen.
 - **Lost message detection** from `sequence` (per monitor, shown on cards).
 - **Local notification** (`flutter_local_notifications`) when an alarm starts
@@ -86,7 +99,8 @@ Bonus items done:
 | Java | 21 |
 | Gradle (wrapper) | 9.3.1 |
 | Docker | any recent version |
-| Android | emulator API 36, or a physical device on the same network |
+| Android | emulator API 36, or a physical device on the same network (tested on a Galaxy S10, Android 12) |
+| Android SDK | platform 37 installed (`compileSdk 37`, see Known limitations) |
 
 ## Installation
 
@@ -231,6 +245,9 @@ MQTT broker ──► MqttClientDataSource ──► MonitoringRepository ──
   (raw strings)                           (typed, validated)   ├─► AlarmsCubit ──► AlarmSoundCubit ──► AudioPlayer
                                                                 └─ VitalsHistoryStore ──► VitalsChartCubit (2 Hz)
 GET /monitors ──► SimulatorSync ──► MonitorsCubit (running, thresholds) + AlarmsCubit.reconcile
+
+AlarmsCubit ──► BackgroundAlarmNotifications ──► system notification (app in background only)
+            └─► AlarmHistoryRecorder ⇄ shared_preferences (latest 50 alarms, read back at startup)
 ```
 
 ## Technical decisions
@@ -271,11 +288,16 @@ GET /monitors ──► SimulatorSync ──► MonitorsCubit (running, threshol
 - The HTTP status endpoint is used in addition to MQTT. It is part of the
   official simulator and is read-only, but a real monitor fleet would need an
   equivalent (retained state topics or an acknowledgement topic).
-- Acknowledgement is local and anonymous (there is no user model); it is lost
-  when the app restarts.
+- Acknowledgement is local and anonymous (there is no user model). It is kept
+  in the saved history for reading, but not re-applied after a restart: an
+  alarm still active then is a new episode for the app and rings again until
+  acknowledged.
 - The technical sound also loops while the probe alarm is active (the brief
   does not say whether it should play once); a single beep is easy to miss.
-- History is in memory only (1 h per monitor) and lost on restart.
+- Chart history is in memory only (1 h per monitor) and lost on restart;
+  only alarms are saved on the device.
+- `shared_preferences` rather than `sqflite` for the saved alarms: 50 small
+  records written as one JSON document need no queries or schema.
 - Cleartext traffic is allowed in the Android manifest because the simulator
   only speaks plain MQTT/HTTP on a local network.
 
@@ -286,8 +308,8 @@ flutter analyze
 flutter test
 ```
 
-The tests do not need Docker. They use payloads captured from the real
-simulator and cover:
+68 tests, none of which needs Docker. They use payloads captured from the
+real simulator and cover:
 
 - parsing of vitals, alerts and `GET /monitors` (including `null` values and
   invalid payloads);
