@@ -10,14 +10,15 @@ on-device checks).
 | Tool | How it was used |
 | --- | --- |
 | **Claude (Anthropic), through Claude Code in the Claude desktop app** | Coding assistant with access to the project folder, a terminal, the Docker simulator and my phone through `adb`. It wrote most of the code, tests and documentation, ran `flutter analyze`, `flutter test` and the builds, and ran checks on the device. |
+| **ChatGPT (OpenAI)** | Used by me to search for royalty-free alarm sounds. |
 
 The following were used but are **not** AI tools: the Figma mockups and
 official brief provided by Likita Care, the official Docker simulator,
-`mosquitto_pub` / `mosquitto_sub` for manual MQTT checks, and the stand-in
-alarm sounds, which I picked myself from free sound libraries
+`mosquitto_pub` / `mosquitto_sub` for manual MQTT checks, and the sound
+libraries the stand-in alarm sounds come from
 ([BigSoundBank](https://bigsoundbank.com/) for the critical alarm, SFXMint
-for the technical beep) (sources and licenses
-in [`assets/sounds/README.md`](assets/sounds/README.md)).
+for the technical beep). I chose the sounds myself; sources and licenses are
+in [`assets/sounds/README.md`](assets/sounds/README.md).
 
 ## 2. How the AI contributed
 
