@@ -14,7 +14,9 @@ on-device checks).
 The following were used but are **not** AI tools: the Figma mockups and
 official brief provided by Likita Care, the official Docker simulator,
 `mosquitto_pub` / `mosquitto_sub` for manual MQTT checks, and the stand-in
-alarm sounds, which I picked from free sound libraries (sources and licenses
+alarm sounds, which I picked myself from free sound libraries
+([BigSoundBank](https://bigsoundbank.com/) for the critical alarm, SFXMint
+for the technical beep) (sources and licenses
 in [`assets/sounds/README.md`](assets/sounds/README.md)).
 
 ## 2. How the AI contributed

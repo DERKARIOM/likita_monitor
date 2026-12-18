@@ -5,7 +5,7 @@ available, so these are **stand-ins** with the expected names:
 
 | File | Source | License (as stated by the source) |
 | --- | --- | --- |
-| `alarm-critical.wav` | BigSoundBank, "Electronic alarm buzzer 1" (ID 0035), by Joseph Sardin | BigSoundBank free licence; credit appreciated (https://bigsoundbank.com/droit.html) |
+| `alarm-critical.wav` | [BigSoundBank](https://bigsoundbank.com/), ["Electronic alarm buzzer 1"](https://bigsoundbank.com/electronic-alarm-buzzer-1-s0035.html) (ID 0035), by Joseph Sardin | BigSoundBank free licence; credit appreciated (https://bigsoundbank.com/droit.html) |
 | `alarm-technical.wav` | SFXMint, "UI beep 60" | CC0 1.0 per third-party listings, check on sfxmint |
 
 To use the official files, overwrite these two files with the ones from
