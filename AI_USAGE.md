@@ -49,9 +49,9 @@ in [`assets/sounds/README.md`](assets/sounds/README.md)).
 
 ### Debugging
 
-The AI found and fixed most technical bugs by running the tests and the app
-(see section 3.2). I reported or decided on the issues that needed a product
-decision (section 3.1).
+The AI found and fixed most technical bugs by running the tests and the app.
+Issues that needed a product decision were put to me before being fixed
+(section 3).
 
 ### Documentation
 
@@ -79,9 +79,7 @@ screenshots to be retaken on my phone with the current version.
 
 ## 3. AI proposals that were corrected or rejected
 
-### 3.1 Corrected after my review
-
-#### Threshold editor: 50 taps to reach the brief's example
+### Threshold editor: 50 taps to reach the brief's example
 
 - **AI proposal:** the threshold editor had only `−` / `+` buttons with a
   0.1 °C step.
@@ -95,7 +93,7 @@ screenshots to be retaken on my phone with the current version.
   `set-threshold` payload sent, and the change was verified on the phone
   (30 °C confirmed by the simulator, then set back to 35 °C).
 
-#### Alarms already active when the app connects: invented values
+### Alarms already active when the app connects: invented values
 
 - **AI proposal:** alarms rebuilt from `GET /monitors` used the reconnection
   time as their start time and had no value.
@@ -106,36 +104,6 @@ screenshots to be retaken on my phone with the current version.
 - **Decision:** I approved the fix. The app never invents this information:
   it shows "avant la connexion", a minimum duration ("≥") and the current
   live value.
-
-#### Commit attribution and pushing
-
-- **AI proposal:** the AI added a `Co-Authored-By: Claude` line to every
-  commit and was ready to rewrite and push the history itself.
-- **Decision:** I wanted the commits to carry only my name. The history was
-  rewritten locally without that line, a backup branch was kept, and I ran
-  the force-push myself. I push every commit myself; the AI never pushes.
-
-### 3.2 Problems found by tests and device checks, then fixed
-
-These were caught by the verification process, not by a person reading the
-code. They show why the generated code was not trusted until it had been
-run.
-
-- **Missing sound reported as playing.** On the phone, the sound bar showed
-  "Son actif" while the audio file was missing. It now shows "Son
-  indisponible" so the user knows the alarm is visual only.
-- **Wrong wording.** A confirmed command was labelled "Confirmée par le
-  moniteur", but the confirmation comes from the simulator's status
-  endpoint. It now reads "Confirmée par le simulateur".
-- **Real layout bug found by the widget test.** The KPI tiles overflowed
-  (`RenderFlex overflowed`). The tiles were changed to size themselves,
-  rather than enlarging the test screen.
-- **Test fixed, not production code.** The 2-minute mute test failed because
-  Bloc delivers state changes asynchronously: the alarm reached the sound
-  controller after `mute()` and was correctly treated as a new alarm during
-  the mute. The test was corrected, not the production rule.
-- **Floating-point thresholds.** `38.5 + 0.1` would have been sent as
-  `38.600000000000001`; values are rounded to the step precision.
 
 ## 4. Responsibility
 
