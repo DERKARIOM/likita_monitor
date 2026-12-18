@@ -9,6 +9,7 @@ import '../../../domain/entities/monitor_command.dart';
 import '../../../domain/entities/threshold_rule.dart';
 import '../../../domain/entities/vital_parameter.dart';
 import '../cubit/commands_cubit.dart';
+import '../logic/threshold_input.dart';
 
 /// Section card used on the detail screen.
 class SectionCard extends StatelessWidget {
@@ -75,6 +76,8 @@ class _RuleSpec {
   /// Proposed value when re-enabling a removed threshold (the simulator's
   /// own default for that rule).
   final double fallback;
+
+  int get decimals => step < 1 ? 1 : 0;
 }
 
 const _rules = [
@@ -192,7 +195,7 @@ class _ThresholdsEditorState extends State<ThresholdsEditor> {
     // 38.600000000000001.
     double clampRound(double x) => double.parse(
       ((x.clamp(r.min, r.max) / r.step).round() * r.step).toStringAsFixed(
-        r.step < 1 ? 1 : 0,
+        r.decimals,
       ),
     );
 
@@ -229,14 +232,28 @@ class _ThresholdsEditorState extends State<ThresholdsEditor> {
             onPressed: enabled ? () => set(clampRound(v - r.step)) : null,
             icon: const Icon(Icons.remove_circle_outline),
           ),
-          SizedBox(
-            width: 64,
-            child: Text(
-              enabled ? formatThresholdValue(r.parameter, v) : '—',
-              textAlign: TextAlign.center,
-              style: TextStyle(
-                fontWeight: FontWeight.w700,
-                color: changed ? AppColors.primary : AppColors.textPrimary,
+          // Tapping the value opens a numeric field, so a far-away value
+          // (e.g. 30 °C from 35 °C) does not take 50 taps on the stepper.
+          InkWell(
+            onTap: enabled ? () => _typeValue(r, v, set) : null,
+            borderRadius: BorderRadius.circular(6),
+            child: Container(
+              width: 64,
+              padding: const EdgeInsets.symmetric(vertical: 6),
+              decoration: enabled
+                  ? const BoxDecoration(
+                      border: Border(
+                        bottom: BorderSide(color: AppColors.textSecondary),
+                      ),
+                    )
+                  : null,
+              child: Text(
+                enabled ? formatThresholdValue(r.parameter, v) : '—',
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                  fontWeight: FontWeight.w700,
+                  color: changed ? AppColors.primary : AppColors.textPrimary,
+                ),
               ),
             ),
           ),
@@ -247,6 +264,93 @@ class _ThresholdsEditorState extends State<ThresholdsEditor> {
           ),
         ],
       ),
+    );
+  }
+
+  Future<void> _typeValue(
+    _RuleSpec r,
+    double current,
+    void Function(double?) set,
+  ) async {
+    final value = await showDialog<double>(
+      context: context,
+      builder: (_) => _ThresholdInputDialog(spec: r, initial: current),
+    );
+    if (value != null && mounted) set(value);
+  }
+}
+
+/// Numeric entry for one threshold; returns the validated value.
+class _ThresholdInputDialog extends StatefulWidget {
+  const _ThresholdInputDialog({required this.spec, required this.initial});
+  final _RuleSpec spec;
+  final double initial;
+
+  @override
+  State<_ThresholdInputDialog> createState() => _ThresholdInputDialogState();
+}
+
+class _ThresholdInputDialogState extends State<_ThresholdInputDialog> {
+  late final _controller = TextEditingController(text: _plain(widget.initial));
+  String? _error;
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  String get _unit => widget.spec.parameter == VitalParameter.spo2 ? '%' : '°C';
+
+  /// Number without unit, French decimal comma ("35,0").
+  String _plain(double v) =>
+      v.toStringAsFixed(widget.spec.decimals).replaceAll('.', ',');
+
+  void _submit() {
+    final r = widget.spec;
+    final value = parseThresholdInput(
+      _controller.text,
+      min: r.min,
+      max: r.max,
+      decimals: r.decimals,
+    );
+    if (value == null) {
+      setState(
+        () => _error =
+            'Entrez une valeur entre ${_plain(r.min)} et ${_plain(r.max)} $_unit',
+      );
+      return;
+    }
+    Navigator.of(context).pop(value);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return AlertDialog(
+      title: Text(widget.spec.label, style: const TextStyle(fontSize: 18)),
+      content: TextField(
+        controller: _controller,
+        autofocus: true,
+        keyboardType: TextInputType.numberWithOptions(
+          decimal: widget.spec.decimals > 0,
+        ),
+        textInputAction: TextInputAction.done,
+        onSubmitted: (_) => _submit(),
+        decoration: InputDecoration(
+          suffixText: _unit,
+          errorText: _error,
+          helperText:
+              'Entre ${_plain(widget.spec.min)} et ${_plain(widget.spec.max)} $_unit',
+          border: const OutlineInputBorder(),
+        ),
+      ),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.of(context).pop(),
+          child: const Text('Annuler'),
+        ),
+        FilledButton(onPressed: _submit, child: const Text('Valider')),
+      ],
     );
   }
 }
