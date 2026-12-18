@@ -34,6 +34,9 @@ Notification when an alarm starts while the app is in the background:
 
 ![](docs/screenshots/background-notification.png)
 
+A 3-minute demo video recorded on the same phone, with French subtitles, is
+in [`demo/`](demo/README.md).
+
 ## Features
 
 Mandatory scope (all implemented):
