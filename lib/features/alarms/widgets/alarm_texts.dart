@@ -29,6 +29,17 @@ abstract final class AlarmTexts {
     return '${parameter(a.parameter)}$v ${condition(a)}';
   }
 
+  /// Start time, or "avant la connexion" for a recovered alarm: the
+  /// simulator does not say when it started, only that it is active.
+  static String started(Alarm a) => a.origin == AlarmOrigin.recovered
+      ? 'avant la connexion'
+      : Fmt.clockTime(a.raisedAt);
+
+  /// Duration up to [end]; a lower bound ("≥") for a recovered alarm.
+  static String duration(Alarm a, DateTime end) =>
+      '${a.origin == AlarmOrigin.recovered ? '≥ ' : ''}'
+      '${Fmt.elapsed(end.difference(a.raisedAt))}';
+
   static String kind(Alarm a) => a.isCritical
       ? 'Alarme critique'
       : a.isTechnical

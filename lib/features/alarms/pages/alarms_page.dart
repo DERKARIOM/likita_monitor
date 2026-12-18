@@ -142,7 +142,10 @@ class _AlarmTile extends StatelessWidget {
                 ),
                 const Spacer(),
                 Text(
-                  Fmt.clockTime(a.raisedAt),
+                  // Recovered alarms: we only know when we saw them.
+                  a.origin == AlarmOrigin.recovered
+                      ? 'vue à ${Fmt.clockTime(a.raisedAt)}'
+                      : Fmt.clockTime(a.raisedAt),
                   style: const TextStyle(
                     fontSize: 12,
                     color: AppColors.textSecondary,
@@ -161,7 +164,7 @@ class _AlarmTile extends StatelessWidget {
                 final end = a.clearedAt ?? clock.now();
                 return Text(
                   [
-                    'Durée ${Fmt.elapsed(end.difference(a.raisedAt))}',
+                    'Durée ${AlarmTexts.duration(a, end)}',
                     if (a.origin == AlarmOrigin.recovered)
                       'active avant la connexion',
                     if (a.acknowledgement != null)

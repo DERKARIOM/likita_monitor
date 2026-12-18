@@ -42,10 +42,11 @@ Mandatory scope (all implemented):
   disappears when the simulator publishes `cleared` (paired by `alertId`).
   A disconnected probe is shown as "Capteur débranché", and the missing value
   is shown as "—", never as 0.
-- **Commands** from the detail screen: set or remove each alarm threshold,
+- **Commands** from the detail screen: set or remove each alarm threshold
+  (±step buttons, or tap the value to type it on the numeric keyboard),
   start / stop data sending, enable / disable SpO2 and temperature, change
   the simulation scenario (demo helper). Each command shows an honest status:
-  *Envoyée · vérification…*, *Confirmée par le moniteur*, *Envoyée, non
+  *Envoyée · vérification…*, *Confirmée par le simulateur*, *Envoyée, non
   confirmée*, *Envoyée, état non vérifiable* or *Échec : non connecté*.
 - **Alarm sound**: `alarm-critical.wav` loops while a critical alarm is active
   and not acknowledged; `alarm-technical.wav` loops while a technical alarm is
@@ -172,7 +173,10 @@ Important protocol facts that shaped the design:
    (re)connection and every 15 s, and rebuilds such alarms from its
    `activeAlarms` keys (`spo2:lt`, `spo2:sensor`...). They are labelled
    "en cours avant la connexion" and are replaced by the live alarm when MQTT
-   events arrive. The same reconciliation ends alarms whose `cleared` was
+   events arrive. Since the simulator gives neither their start time nor the
+   triggering value, the app never invents them: it shows "avant la
+   connexion", a minimum duration ("≥") and the current live value.
+   The same reconciliation ends alarms whose `cleared` was
    missed while offline, or that the simulator dropped silently
    (`remove-threshold` deletes an active alarm without publishing `cleared`).
 2. **No command acknowledgement exists.** A QoS 1 PUBACK only proves the
@@ -291,7 +295,9 @@ simulator and cover:
 - command confirmation states;
 - history ring buffer, gaps and downsampling;
 - a widget test of the overview: live values, text alarm label, ordering,
-  sound bar, mute countdown and alarm removal on `cleared`.
+  sound bar, mute countdown and alarm removal on `cleared`;
+- a widget test of the threshold editor: typed value, out-of-range refusal,
+  and the exact `set-threshold` payload published; threshold input parsing.
 
 ## Known limitations
 

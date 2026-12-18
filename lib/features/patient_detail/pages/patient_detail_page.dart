@@ -366,10 +366,10 @@ class _AlarmJournal extends StatelessWidget {
                         title: Text(AlarmTexts.title(a)),
                         subtitle: Text(
                           [
-                            '${AlarmTexts.kind(a)} · ${Fmt.clockTime(a.raisedAt)}',
+                            '${AlarmTexts.kind(a)} · ${AlarmTexts.started(a)}',
                             if (a.clearedAt != null)
                               'terminée ${Fmt.clockTime(a.clearedAt!)} '
-                                  '(${Fmt.elapsed(a.clearedAt!.difference(a.raisedAt))})'
+                                  '(${AlarmTexts.duration(a, a.clearedAt!)})'
                             else
                               'en cours',
                             if (a.acknowledgement != null)

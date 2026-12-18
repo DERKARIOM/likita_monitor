@@ -2,8 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../core/theme/app_colors.dart';
-import '../../../core/utils/formatters.dart';
 import '../../../domain/entities/alarm.dart';
+import '../../../domain/entities/vital_parameter.dart';
+import '../../monitoring/cubit/monitors_cubit.dart';
 import '../cubit/alarms_cubit.dart';
 import 'alarm_texts.dart';
 
@@ -18,9 +19,13 @@ const acknowledgeReasons = [
 /// Opens the acknowledgement modal for [alarm].
 Future<void> showAcknowledgeDialog(BuildContext context, Alarm alarm) {
   final cubit = context.read<AlarmsCubit>();
+  final monitors = context.read<MonitorsCubit>();
   return showDialog<void>(
     context: context,
-    builder: (_) => _AcknowledgeDialog(alarm: alarm, cubit: cubit),
+    builder: (_) => BlocProvider.value(
+      value: monitors,
+      child: _AcknowledgeDialog(alarm: alarm, cubit: cubit),
+    ),
   );
 }
 
@@ -67,9 +72,15 @@ class _AcknowledgeDialogState extends State<_AcknowledgeDialog> {
                 spacing: 16,
                 runSpacing: 6,
                 children: [
-                  _Fact('Valeur', AlarmTexts.value(a.parameter, a.value)),
+                  // A recovered alarm was raised before we connected: the
+                  // simulator gives neither its value nor its start time,
+                  // so show the live value and say so instead of guessing.
+                  if (a.origin == AlarmOrigin.recovered)
+                    _LiveValueFact(a)
+                  else
+                    _Fact('Valeur', AlarmTexts.value(a.parameter, a.value)),
                   _Fact('Seuil', AlarmTexts.condition(a)),
-                  _Fact('Déclenchée', Fmt.clockTime(a.raisedAt)),
+                  _Fact('Déclenchée', AlarmTexts.started(a)),
                 ],
               ),
             ),
@@ -149,4 +160,23 @@ class _Fact extends StatelessWidget {
       Text(value, style: const TextStyle(fontWeight: FontWeight.w600)),
     ],
   );
+}
+
+/// Current reading of the alarm's parameter, updated live.
+class _LiveValueFact extends StatelessWidget {
+  const _LiveValueFact(this.alarm);
+  final Alarm alarm;
+
+  @override
+  Widget build(BuildContext context) =>
+      BlocSelector<MonitorsCubit, MonitorsState, double?>(
+        selector: (state) {
+          final m = state.monitors[alarm.deviceId];
+          return alarm.parameter == VitalParameter.spo2
+              ? m?.spo2
+              : m?.temperature;
+        },
+        builder: (_, v) =>
+            _Fact('Valeur actuelle', AlarmTexts.value(alarm.parameter, v)),
+      );
 }
