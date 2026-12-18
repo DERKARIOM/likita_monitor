@@ -34,7 +34,12 @@ void main() {
       final repo = MonitoringRepository(mqtt: mqtt, statusApi: FakeStatusApi());
 
       await tester.pumpWidget(
-        LikitaMonitorApp(repository: repo, soundPlayer: player),
+        LikitaMonitorApp(
+          repository: repo,
+          soundPlayer: player,
+          historyStorage: FakeAlarmHistoryStorage(),
+          notifier: FakeAlarmNotifier(),
+        ),
       );
       await settle(tester);
 

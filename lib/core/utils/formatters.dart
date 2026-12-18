@@ -3,6 +3,7 @@ import 'package:intl/intl.dart';
 /// French display formatting helpers.
 abstract final class Fmt {
   static final _time = DateFormat('HH:mm:ss');
+  static final _dateTime = DateFormat('dd/MM HH:mm');
 
   /// `36,9` — decimal comma, as used in French medical displays.
   static String temperature(double? v) =>
@@ -11,6 +12,9 @@ abstract final class Fmt {
   static String spo2(double? v) => v == null ? '—' : v.round().toString();
 
   static String clockTime(DateTime t) => _time.format(t.toLocal());
+
+  /// `17/12 23:41`, for alarms of an earlier session.
+  static String dateTime(DateTime t) => _dateTime.format(t.toLocal());
 
   /// `1:42` style countdown.
   static String countdown(Duration d) {

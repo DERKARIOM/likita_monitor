@@ -67,9 +67,15 @@ Bonus items done:
   filters, acknowledgement with the mockup's modal (reason + comment).
 - **Thresholds** editing (Figma screen 4 content) on the detail screen.
 - **Lost message detection** from `sequence` (per monitor, shown on cards).
-
-Not done: Android local notifications in background, offline persistence of
-alarms (see "Future improvements").
+- **Local notification** (`flutter_local_notifications`) when an alarm starts
+  while the app is in the background. It is removed when the alarm clears or
+  when the app comes back to the foreground. The in-app sound keeps playing;
+  the notification itself is silent to avoid two different sounds.
+- **Offline alarm history**: the latest 50 alarms (with acknowledgement
+  reason) are saved on the device (`shared_preferences`, JSON) and shown in
+  the alarms screen under "Sessions précédentes", even when the broker is
+  unreachable. They are read-only: their status is the one known when the
+  app was closed, they never ring and cannot be acknowledged.
 
 ## Requirements
 
@@ -215,7 +221,7 @@ lib/
 └── features/
     ├── monitoring/   # MonitorsCubit, ConnectionCubit, SimulatorSync, overview page
     ├── patient_detail/  # VitalsChartCubit, CommandsCubit, detail page, chart, command panels
-    └── alarms/       # AlarmsCubit, AlarmSoundCubit, audio player, alarms page, sound bar
+    └── alarms/       # AlarmsCubit, AlarmSoundCubit, audio player, notifications, saved history, alarms page, sound bar
 ```
 
 Data flow:
@@ -297,22 +303,32 @@ simulator and cover:
 - a widget test of the overview: live values, text alarm label, ordering,
   sound bar, mute countdown and alarm removal on `cleared`;
 - a widget test of the threshold editor: typed value, out-of-range refusal,
-  and the exact `set-threshold` payload published; threshold input parsing.
+  and the exact `set-threshold` payload published; threshold input parsing;
+- background notifications: only in background, once per episode (not again
+  when a recovered alarm is replaced by the live one), removed on clear and
+  on return to the app;
+- saved alarm history: JSON round trip, invalid records skipped, nothing
+  written before loading, cap of 50; a widget test of the history shown
+  offline.
 
 ## Known limitations
 
 - The official `sons/` audio files were not available; stand-in sounds are
   bundled instead (see `assets/sounds/README.md`).
-- No background notification: the sound only plays while the app process is
-  alive (Android may suspend it in background).
-- Alarm history and acknowledgements are not persisted.
+- Background notifications and sound only work while the app process is
+  alive. There is no foreground service, so Android may stop the process
+  (and the MQTT connection) after some time in the background; nothing is
+  notified after that.
+- Saved alarms of earlier sessions are not updated: an alarm "active at
+  closing" may have ended since. The live state comes back on reconnection.
+- `compileSdk` is 37 because `flutter_local_notifications` requires it;
+  `targetSdk` is unchanged.
 - Only MQTT over TCP is implemented (WebSocket port 9001 is unused).
 
 ## Future improvements
 
-- Local notifications when an alarm starts in background
-  (`flutter_local_notifications`) and a foreground service to keep the sound.
-- Persist recent alarms (e.g. `sqflite`) to consult them offline.
+- A foreground service to keep the MQTT connection, sound and notifications
+  alive indefinitely in background (requires a persistent notification).
 - User identity for acknowledgement traceability.
 - Golden tests for the cards and a test of the real `MqttClientDataSource`
   against a local broker in CI.

@@ -10,13 +10,28 @@ import '../../../domain/entities/alarm.dart';
 import '../../../domain/entities/vital_parameter.dart';
 
 class AlarmsState extends Equatable {
-  const AlarmsState({this.active = const {}, this.ended = const []});
+  const AlarmsState({
+    this.active = const {},
+    this.ended = const [],
+    this.previous = const [],
+  });
 
   /// Active alarms by alertId.
   final Map<String, Alarm> active;
 
   /// Ended alarms, most recent first (bounded).
   final List<Alarm> ended;
+
+  /// Alarms of earlier app sessions, loaded from the device (read-only).
+  /// Their status is the last one known when the app was closed: they never
+  /// drive the sound and cannot be acknowledged.
+  final List<Alarm> previous;
+
+  /// Every alarm of this session, most important / recent first.
+  List<Alarm> get session => [
+    ...active.values.toList()..sort((a, b) => b.raisedAt.compareTo(a.raisedAt)),
+    ...ended,
+  ];
 
   List<Alarm> activeFor(String deviceId) => [
     for (final a in active.values)
@@ -32,7 +47,7 @@ class AlarmsState extends Equatable {
   int get technicalCount => active.values.where((a) => a.isTechnical).length;
 
   @override
-  List<Object?> get props => [active, ended];
+  List<Object?> get props => [active, ended, previous];
 }
 
 /// Owns the alarm list: pairs `raised`/`cleared` by alertId, keeps local
@@ -86,7 +101,9 @@ class AlarmsCubit extends Cubit<AlarmsState> {
       message: msg.message,
       raisedAt: msg.timestamp,
     );
-    emit(AlarmsState(active: active, ended: state.ended));
+    emit(
+      AlarmsState(active: active, ended: state.ended, previous: state.previous),
+    );
   }
 
   void _clear(AlertMessage msg, String key) {
@@ -108,7 +125,7 @@ class AlarmsCubit extends Cubit<AlarmsState> {
       ended.insert(0, a.copyWith(clearedAt: at));
     }
     if (ended.length > maxEnded) ended.removeRange(maxEnded, ended.length);
-    emit(AlarmsState(active: active, ended: ended));
+    emit(AlarmsState(active: active, ended: ended, previous: state.previous));
   }
 
   /// Local acknowledgement: silences the alarm, which stays displayed while
@@ -128,6 +145,23 @@ class AlarmsCubit extends Cubit<AlarmsState> {
           alertId: alarm.copyWith(acknowledgement: ack),
         },
         ended: state.ended,
+        previous: state.previous,
+      ),
+    );
+  }
+
+  /// Shows the alarms saved by earlier sessions. Alarms of this session
+  /// (same alertId) are not duplicated.
+  void restorePrevious(List<Alarm> alarms) {
+    final current = {for (final a in state.session) a.alertId};
+    emit(
+      AlarmsState(
+        active: state.active,
+        ended: state.ended,
+        previous: [
+          for (final a in alarms)
+            if (!current.contains(a.alertId)) a,
+        ],
       ),
     );
   }
@@ -161,7 +195,9 @@ class AlarmsCubit extends Cubit<AlarmsState> {
         if (recovered != null) active[recovered.alertId] = recovered;
       }
     }
-    emit(AlarmsState(active: active, ended: state.ended));
+    emit(
+      AlarmsState(active: active, ended: state.ended, previous: state.previous),
+    );
     _end(toEnd, now);
   }
 
