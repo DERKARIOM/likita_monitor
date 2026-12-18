@@ -91,16 +91,18 @@ flutter pub get
 
 ### Alarm sound files
 
-The brief ships two files in a `sons/` folder. Copy them **unchanged** into
-`assets/sounds/`:
+The official `sons/` files from the brief were not available. `assets/sounds/`
+contains **stand-in** sounds with the expected names (sources and licenses in
+[`assets/sounds/README.md`](assets/sounds/README.md)):
 
 ```
-assets/sounds/alarm-critical.wav
-assets/sounds/alarm-technical.wav
+assets/sounds/alarm-critical.wav   # electronic buzzer (BigSoundBank)
+assets/sounds/alarm-technical.wav  # short beep (SFXMint)
 ```
 
-If a file is missing, the app still runs, shows *"Fichier son manquant"* in
-the sound bar, and alarms are visual only.
+To use the official files, overwrite these two files with the ones from
+`sons/` and rebuild. If a file is missing, the app still runs, shows
+*"Son indisponible"* in the sound bar, and alarms are visual only.
 
 ## Running the simulator
 
@@ -293,9 +295,8 @@ simulator and cover:
 
 ## Known limitations
 
-- The `sons/` audio files were not available while developing; the sound
-  pipeline was tested with a fake player. Drop the files in `assets/sounds/`
-  and check by ear.
+- The official `sons/` audio files were not available; stand-in sounds are
+  bundled instead (see `assets/sounds/README.md`).
 - No background notification: the sound only plays while the app process is
   alive (Android may suspend it in background).
 - Alarm history and acknowledgements are not persisted.

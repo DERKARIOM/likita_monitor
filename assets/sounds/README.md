@@ -1,10 +1,15 @@
 # Alarm sounds
 
-Copy the two files provided with the Likita Care brief (`sons/` folder) here,
-unchanged:
+The official files from the Likita Care brief (`sons/` folder) were not
+available, so these are **stand-ins** with the expected names:
 
-- `alarm-critical.wav` – played in a loop for critical (threshold) alarms
-- `alarm-technical.wav` – played in a loop for technical alarms (probe disconnected)
+| File | Source | License (as stated by the source) |
+| --- | --- | --- |
+| `alarm-critical.wav` | BigSoundBank, "Electronic alarm buzzer 1" (ID 0035), by Joseph Sardin | BigSoundBank free licence; credit appreciated (https://bigsoundbank.com/droit.html) |
+| `alarm-technical.wav` | SFXMint, "UI beep 60" | CC0 1.0 per third-party listings, check on sfxmint |
 
-If a file is missing the app keeps working, shows
+To use the official files, overwrite these two files with the ones from
+`sons/` (same names), then rebuild. No code change is needed.
+
+If a file is missing the app keeps working, shows "Son indisponible" /
 "Fichier son manquant" in the sound bar, and alarms are visual only.
